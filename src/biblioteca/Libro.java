@@ -3,12 +3,15 @@ package biblioteca;
 public class Libro {
     private String titulo;
     private String autor;
+    private String isbn;
     private boolean prestado;
 
-    public Libro(String autor, String titulo) {
+
+    public Libro(String autor, String titulo, String isbn) {
         this.autor = autor;
         this.prestado = false;
         this.titulo = titulo;
+        this.isbn = isbn;
     }
 
     public String getAutor() {
@@ -35,6 +38,14 @@ public class Libro {
         this.titulo = titulo;
     }
 
+    public String getIsbn() {
+        return isbn;
+    }
+
+    public void setIsbn(String isbn) {
+        this.isbn = isbn;
+    }
+
     public void prestar(){
         if(!prestado){
             prestado = true;
@@ -56,6 +67,6 @@ public class Libro {
     }
 
     public void mostrarInfo(){
-        System.out.println("Titulo: "+titulo+", Autor: "+autor+", Pretado: "+prestado);
+        System.out.println("Titulo: "+titulo+", Autor: "+autor+", ISBN: "+isbn+", Pretado: "+prestado);
     }
 }
